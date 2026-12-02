@@ -1,1 +1,4 @@
+name: MyBuild - Stable - macOS
 
+on:
+  workflow_dispatch: {}
