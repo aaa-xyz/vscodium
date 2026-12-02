@@ -58,11 +58,11 @@ if [[ "${DISABLE_UPDATE}" != "yes" ]]; then
   else
     # setpath "product" "downloadUrl" "https://github.com/VSCodium/vscodium/releases"
   fi
-
-  # if [[ "${OS_NAME}" == "windows" ]]; then
-  #   setpath_json "product" "win32VersionedUpdate" "true"
-  # fi
 fi
+
+# if [[ "${OS_NAME}" == "windows" ]]; then
+#   setpath_json "product" "win32VersionedUpdate" "true"
+# fi
 
 if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
   setpath "product" "nameShort" "VSCodium - Insiders"
@@ -206,9 +206,6 @@ fi
 
 node build/npm/preinstall.ts
 
-mv .npmrc .npmrc.bak
-cp ../npmrc .npmrc
-
 for i in {1..5}; do # try 5 times
   if [[ "${CI_BUILD}" != "no" && "${OS_NAME}" == "osx" ]]; then
     CXX=clang++ npm ci && break
@@ -224,8 +221,6 @@ for i in {1..5}; do # try 5 times
 
   sleep $(( 15 * (i + 1)))
 done
-
-mv .npmrc.bak .npmrc
 # }}}
 
 # package.json
