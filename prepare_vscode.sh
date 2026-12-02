@@ -55,8 +55,10 @@ if [[ "${DISABLE_UPDATE}" != "yes" ]]; then
 
   if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
    #  setpath "product" "downloadUrl" "https://github.com/VSCodium/vscodium-insiders/releases"
+   :
   else
     # setpath "product" "downloadUrl" "https://github.com/VSCodium/vscodium/releases"
+    :
   fi
 fi
 
