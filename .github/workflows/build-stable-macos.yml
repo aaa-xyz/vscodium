@@ -28,7 +28,7 @@ jobs:
         include:
           # - runner: macos-15-intel
           #  vscode_arch: x64
-          - runner: macos-15
+          - runner: macos-26
             vscode_arch: arm64
 
     steps:
